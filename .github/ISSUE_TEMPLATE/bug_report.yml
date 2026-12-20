@@ -1,0 +1,39 @@
+name: Bug report
+description: Something in the dashboard is wrong or broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Training view
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Node.js version, Ollama version, GPU and driver
+      placeholder: Windows 11, Node 22.12, Ollama 0.x, RTX 4070 8 GB
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of `node server.mjs --check`
+      description: Remove usernames, paths and anything private before pasting.
+      render: json
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, console errors (F12), logs.
