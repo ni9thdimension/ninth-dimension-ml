@@ -1,0 +1,25 @@
+{
+  "_readme": "Copied to config.json by windows/install.ps1. Edit config.json, not this file. Empty values mean the defaults in README.md.",
+  "port": 7199,
+  "ollamaUrl": "http://127.0.0.1:11434",
+  "setupDir": "",
+  "autoUpdateDir": "",
+  "dshHome": "",
+  "baseNames": [],
+  "taskName": "Local model nightly retrain",
+  "distro": "Ubuntu-24.04",
+  "wslUser": "root",
+  "finetuneDir": "/root/finetune",
+  "powershell": "powershell.exe",
+  "wsl": "wsl.exe",
+  "nvidiaSmi": "nvidia-smi",
+  "idleExitMinutes": 20,
+  "research": {
+    "dir": "",
+    "repoUrl": "",
+    "repoBranch": "",
+    "pullMinutes": 10,
+    "graphSubdir": "graph",
+    "simulationsSubdir": "simulations"
+  }
+}

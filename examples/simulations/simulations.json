@@ -1,0 +1,15 @@
+{
+  "title": "SAMPLE simulations (format demo, not research experiments)",
+  "sample": true,
+  "experiments": [
+    {
+      "id": "sample-demo",
+      "title": "Sample: protocol demo",
+      "description": "Prints progress, two metrics, a result and one output file in the dashboard's format. It computes a damped sine wave; it is not a research experiment.",
+      "runner": "wsl",
+      "command": ["python3", "sample_demo.py"],
+      "cwd": ".",
+      "timeoutMinutes": 5
+    }
+  ]
+}

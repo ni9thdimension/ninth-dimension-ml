@@ -1,0 +1,21 @@
+{
+  "title": "SAMPLE graph (format demo, not research data)",
+  "version": "sample-1",
+  "sample": true,
+  "nodes": [
+    { "id": "s1", "label": "Sample node 1", "status": "verified", "group": "Sample group A", "note": "Placeholder. Replace this file by exporting the real graph to graph.json." },
+    { "id": "s2", "label": "Sample node 2", "status": "caveat", "group": "Sample group A" },
+    { "id": "s3", "label": "Sample node 3", "status": "problem", "group": "Sample group B" },
+    { "id": "s4", "label": "Sample node 4", "status": "done", "group": "Sample group B" },
+    { "id": "s5", "label": "Sample node 5", "status": "open", "group": "Sample group C" },
+    { "id": "s6", "label": "Sample node 6", "status": "verified", "group": "Sample group C", "new": true }
+  ],
+  "links": [
+    { "source": "s1", "target": "s2", "status": "verified", "source_ref": "sample reference" },
+    { "source": "s2", "target": "s3", "status": "problem", "source_ref": "sample reference" },
+    { "source": "s3", "target": "s4", "status": "done" },
+    { "source": "s4", "target": "s5", "status": "open" },
+    { "source": "s5", "target": "s6", "status": "caveat" },
+    { "source": "s6", "target": "s1", "status": "verified" }
+  ]
+}

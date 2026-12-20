@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="nd-build" content="ndml-2026-12-20-repos">
+  <title>Ninth Dimension ML</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#040506">
+  <link rel="preload" href="vendor/fonts/michroma-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div id="scan" aria-hidden="true"></div>
+  <div id="boot" aria-live="polite">
+    <div class="boot-inner">
+      <svg class="boot-mark" viewBox="0 0 100 100" aria-hidden="true"><polygon id="boot-poly" fill="none" stroke="#e8eaee" stroke-width="1.2"/><circle cx="50" cy="50" r="3" fill="#f2f4f7"/></svg>
+      <div class="boot-name">Ninth Dimension</div>
+      <div class="boot-sub">Machine Learning</div>
+      <ol class="boot-lines" id="boot-lines"></ol>
+    </div>
+  </div>
+  <aside class="rail">
+    <a class="mark" href="#overview" aria-label="Ninth Dimension ML, overview">
+      <img src="icon.svg" alt="" width="30" height="30">
+      <div><div class="mark-name">Ninth Dimension</div><div class="mark-sub">Machine Learning</div></div>
+    </a>
+    <nav id="nav" aria-label="Views"><span class="nav-glide" id="nav-glide" aria-hidden="true"></span>
+      <a href="#overview" data-view="overview"><span class="nav-k">Overview</span><span class="nav-v" id="nav-overview"></span></a>
+      <a href="#models" data-view="models"><span class="nav-k">Models</span><span class="nav-v" id="nav-models"></span></a>
+      <a href="#nightly" data-view="nightly"><span class="nav-k">Nightly</span><span class="nav-v" id="nav-nightly"></span></a>
+      <a href="#training" data-view="training"><span class="nav-k">Training</span><span class="nav-v" id="nav-training"></span></a>
+      <a href="#evaluate" data-view="evaluate"><span class="nav-k">Evaluate</span><span class="nav-v" id="nav-evaluate"></span></a>
+      <a href="#graph" data-view="graph"><span class="nav-k">Graph</span><span class="nav-v" id="nav-graph"></span></a>
+      <a href="#simulations" data-view="simulations"><span class="nav-k">Simulations</span><span class="nav-v" id="nav-simulations"></span></a>
+      <a href="#data" data-view="data"><span class="nav-k">Data</span><span class="nav-v" id="nav-data"></span></a>
+    </nav>
+    <div class="rail-foot">
+      <div class="clock" id="clock"></div>
+      <div id="pulse" class="pulse"><span class="dot"></span><span id="pulse-text">Connecting</span></div>
+      <div class="micro" id="rate"></div>
+    </div>
+  </aside>
+  <main id="view" tabindex="-1"></main>
+
+  <dialog id="confirm">
+    <form method="dialog">
+      <div class="eyebrow">Confirm action</div>
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-body" class="muted"></p>
+      <code id="confirm-cmd" class="cmd"></code>
+      <div class="row end">
+        <button value="cancel" class="ghost">Cancel</button>
+        <button value="ok" id="confirm-ok" class="solid">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="output">
+    <form method="dialog">
+      <div class="eyebrow" id="output-eyebrow">Result</div>
+      <h2 id="output-title"></h2>
+      <pre id="output-text" class="log"></pre>
+      <div class="row end"><button value="close" class="ghost">Close</button></div>
+    </form>
+  </dialog>
+
+  <script src="vendor/echarts.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
