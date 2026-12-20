@@ -1,12 +1,35 @@
 # Ninth Dimension ML
 
-A local control room for running and fine-tuning open models on one GPU. Live GPU and Ollama monitoring,
-nightly retraining with versioned rollback, loss curves, evaluations and dataset health, a live knowledge-graph
-view and a runner for experiment scripts. One Node.js file with no npm dependencies and a plain web page,
-opened as its own app window on Windows.
+**Your own AI lab on one GPU.** A free, local control room for people who run and fine-tune open models with
+Ollama on a gaming laptop or a single-GPU desktop.
 
-It listens on `127.0.0.1` only, reads files and local APIs, and changes nothing unless you press a button and
-confirm it.
+## Why use it
+
+Running models locally means juggling a terminal for `ollama ps`, another for `nvidia-smi`, a folder of training
+logs, a scheduled task you hope ran last night, and a guess about whether the new fine-tune is better than the
+last one. Ninth Dimension ML puts all of that in one window, live, without sending anything to the cloud.
+
+- **See what your GPU and models are doing right now:** memory, load, temperature and power every 2 seconds,
+  which model is loaded and how much of it sits on the GPU versus the CPU.
+- **Retrain on your own data every night, safely:** each nightly fine-tune becomes a new model version, and you
+  can roll back or switch versions with one click (it calls your own retrain scripts; see
+  [Training pipeline](#training-pipeline-optional)).
+- **Know whether a fine-tune helped:** live loss curves while it trains, then score base and fine-tuned models on
+  the same held-out questions and compare.
+- **Keep your data healthy:** example counts for every dataset, what was skipped and why, and disk space for
+  models and WSL.
+- **Run experiments and watch them live:** list your scripts once, press Run, and see progress, metrics and output
+  files stream in. A graph view redraws a knowledge graph whenever its file or git repo changes.
+
+Private by design: it listens on `127.0.0.1` only, reads local files and APIs, and changes nothing unless you press
+a button and confirm the exact command. One Node.js file, no npm dependencies, works offline.
+
+**Who it is for:** hobbyists, researchers and small teams fine-tuning 4B to 9B models (for example with
+Unsloth/LoRA in WSL) on a single GPU with 8 GB or more, mainly on Windows. It is early (v1.0.0): the server and its API are
+covered by automated tests, while the Windows scripts and the look in a real browser have had less testing.
+Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<!-- Screenshot placeholder: add docs/screenshot-overview.png once a real screenshot exists. -->
 
 ## What you get
 
@@ -23,8 +46,6 @@ confirm it.
 
 Charts use Apache ECharts. All motion stops when Windows "Animation effects" is off (reduced motion). Status is
 always shown by text or shape as well as colour.
-
-<!-- Screenshots: none yet. -->
 
 ## Requirements
 
@@ -226,6 +247,11 @@ Starts the server against a mock Ollama, fixture files and stand-ins for `nvidia
 cloning and pulling a real local git repo, graph source order and change events, and running and cancelling the
 sample simulation. Needs Node 22+, git, bash and python3. The PowerShell scripts, the Task Scheduler query and the
 app window are not covered by the tests.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md): fork, branch, run
+`node tests/test_server.mjs`, open a pull request. Contributions are accepted under MIT OR Apache-2.0.
 
 ## Licence
 
